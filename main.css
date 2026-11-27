@@ -1,0 +1,620 @@
+.indie-flower-regular {
+  font-family: "Indie Flower", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+body {
+  margin: 0;
+  text-align: center;
+  
+}
+
+header {
+  padding: 2rem 1rem;
+}
+
+.main-page-image {
+    position: absolute;
+    top: 6rem;
+    left: 9rem;
+    transform: scale(2.5);
+    rotate: 10deg;
+    z-index: -1;
+    /* Add width, height, and transform styles here. */
+}
+
+h1{
+    font-family: "Dosis", sans-serif;
+}
+
+.main-page-neuron {
+    position: absolute;
+    top: 6rem;
+    right: 11rem;
+    width: 180px;
+    transform: scale(2.5);
+    rotate: -320deg;
+    z-index: -1;
+}
+
+p{
+    font-family: "Dosis", sans-serif;
+}
+
+.line {
+    width: min(100%, 40rem);
+    height: 1px;
+    margin: 1.5rem auto;
+    background-color: black;
+}
+
+.subtitle {
+    max-width: 40rem;
+    margin-inline: auto;
+    font-size: 18px;
+}
+
+.grid-container {
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.5rem;
+    padding: 2.5rem;
+}
+
+.privacy-note {
+    max-width: 42rem;
+    margin: 2rem auto;
+    padding-inline: 1rem;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+.privacy-note p {
+    margin: 0;
+}
+
+.grid-item {
+    position: relative;
+    height: 350px;
+    width: 100%;
+    perspective: 1200px;
+}
+
+.grid-item:hover {
+    transform: translateY(4px);
+    transition: transform 0.2s ease-in-out;
+}
+
+.card-flipper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.grid-item.is-flipped .card-flipper {
+    transform: rotateY(180deg);
+}
+
+.card-face {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    border: 1px solid black;
+    border-top: 2px solid black;
+    border-radius: 0.5rem;
+    background-color: #ffffff;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    overflow: hidden;
+}
+
+.card-front {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    padding: 1rem;
+}
+
+.card-back {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    padding: 2.25rem 1.25rem 1.25rem;
+    text-align: center;
+    transform: rotateY(180deg);
+}
+
+.flip-button {
+    position: absolute;
+    right: 0.65rem;
+    bottom: 0.65rem;
+    z-index: 5;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: black;
+    font-family: "Dosis", sans-serif;
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.flip-button:active {
+    animation: flip-pulse 0.45s ease-out;
+}
+
+@keyframes flip-pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+    }
+    35% {
+        border: 1px solid black;
+        box-shadow: 0 0 0 0.25rem rgba(0, 0, 0, 0.12);
+    }
+    100% {
+        border: 1px solid transparent;
+        box-shadow: 0 0 0 0.75rem rgba(0, 0, 0, 0);
+    }
+}
+
+.card-image {
+    display: block;
+    width: calc(100% + 2rem);
+    height: 50%;
+    flex: 0 0 50%;
+    margin: -1rem -1rem 0;
+    padding: 0.5rem;
+    border-radius: 0.5rem 0.5rem 0 0;
+    object-fit: contain;
+}
+
+.card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+}
+
+.title {
+    margin: 0;
+    font-family: "Dosis", sans-serif;
+    margin-bottom: 0;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+}
+
+.vote-option {
+    display: flex;
+    min-width: 7rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.button {
+    min-width: 7rem;
+    padding: 0.75rem 1.25rem;
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+.rating-submit:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.vote-count {
+    font-family: "Dosis", sans-serif;
+    font-size: 0.85rem;
+    line-height: 1.1;
+}
+
+.vote-status {
+    min-height: 1em;
+    margin: 0;
+    font-family: "Dosis", sans-serif;
+    font-size: 0.85rem;
+}
+.button:hover {
+    
+    transition: transform 0.2s ease-in-out;
+}
+
+.button:active {
+    animation: flip-pulse 0.45s ease-out;
+}
+
+.fact-button {
+    background-color: transparent;
+    background-image: url("images/Screenshot%202026-11-16%20at%204.20.01%E2%80%AFPM.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 0.5rem;
+    background-size: 100% 300%;
+    border: 0;
+}
+
+.fiction-button {
+    background-color: transparent;
+    background-image: url("images/Screenshot%202026-11-16%20at%204.23.30%E2%80%AFPM.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 0.5rem;
+    background-size: 100% 300%;
+    border: 0;
+}
+
+.learn-more {
+    text-decoration: none;
+    border-top: 1px solid black;
+    padding-top: 0.5rem;
+    font-family: "Dosis", sans-serif;
+    font-weight: 600;
+    color: black;
+    margin-top: auto;
+    margin-bottom: 0.5rem;
+    transition: transform 0.2s ease-in-out;
+    background-color: rgb(247, 247, 239);
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    
+}
+
+.learn-more:hover {
+    transform: translateY(4px);
+}
+
+.learn-more:active,
+.back-button:active {
+    animation: flip-pulse 0.45s ease-out;
+}
+
+.title--long {
+    font-size: 1.2rem;
+}
+
+.back-button {
+    margin-top: 1rem;
+    margin-inline: auto;
+    text-align: center;
+    box-sizing: border-box;
+    border: 1px solid black;
+    border-radius: 0.5rem;
+    padding: 5px;
+    width: 200px;
+    background-color: rgb(247, 247, 239);
+}   
+
+.back-button a{
+    text-decoration: none;
+    color: black;
+    
+}
+
+.learn-more-layout {
+    display: grid;
+    box-sizing: border-box;
+    grid-template-columns: minmax(15rem, 22rem) minmax(0, 36rem) minmax(12rem, 16rem);
+    justify-content: start;
+    align-items: start;
+    gap: 2rem;
+    width: 100%;
+    margin: 2rem 0;
+    padding-inline: 3vw;
+    text-align: left;
+}
+
+.learn-more-page {
+    min-height: 100vh;
+    background: #fff;
+    color: #242424;
+}
+
+.learn-more-page h1,
+.learn-more-page h2,
+.learn-more-page h3 {
+    color: #242424;
+}
+
+.learn-more-page .line {
+    background: #242424;
+}
+
+.learn-more-page .back-button {
+    border-color: #242424;
+    background: #e6f3e9;
+}
+
+.learn-more-page .back-button a {
+    color: #242424;
+}
+
+.rating-section {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 1.5rem 0 0;
+    padding: 1.25rem;
+    border: 1px solid #242424;
+    border-radius: 0.5rem;
+    background: #dceeff;
+}
+
+.rating-section h2 {
+    margin: 0 0 1rem;
+    font-family: "Dosis", sans-serif;
+}
+
+.rating-scale {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    justify-content: center;
+    column-gap: clamp(0.25rem, 2vw, 0.75rem);
+    row-gap: 0.75rem;
+    margin: 0;
+    padding: 0.75rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: #fff;
+}
+
+.rating-scale input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    clip-path: inset(50%);
+}
+
+.rating-scale label {
+    display: grid;
+    box-sizing: border-box;
+    width: clamp(2.25rem, 12vw, 2.75rem);
+    height: clamp(2.25rem, 12vw, 2.75rem);
+    place-items: center;
+    border: 1px solid #242424;
+    border-radius: 50%;
+    font-family: "Dosis", sans-serif;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+    background-color: white; 
+}
+
+.rating-scale label:nth-of-type(1) {
+    background: #ffe66d;
+}
+
+.rating-scale label:nth-of-type(2) {
+    background: #ffc247;
+}
+
+.rating-scale label:nth-of-type(3) {
+    background: #ff9b3d;
+}
+
+.rating-scale label:nth-of-type(4) {
+    background: #f47738;
+}
+
+.rating-scale label:nth-of-type(5) {
+    background: #e74c3c;
+}
+
+.rating-scale label:hover {
+    transform: translateY(-2px);
+}
+
+.rating-scale input:checked + label {
+    outline: 2px solid #242424;
+    outline-offset: 2px;
+    transform: scale(1.08);
+}
+
+.rating-scale input:focus-visible + label {
+    outline: 3px solid #242424;
+    outline-offset: 3px;
+}
+
+.rating-submit {
+    display: block;
+    box-sizing: border-box;
+    width: 200px;
+    margin: 1.25rem auto 0;
+    padding: 5px;
+    border: 1px solid #242424;
+    border-radius: 0.5rem;
+    background: #dceeff;
+    color: #242424;
+    font-family: "Dosis", sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+}
+
+.rating-submit:hover {
+    transform: translateY(2px);
+}
+
+.rating-submit:active {
+    animation: flip-pulse 0.45s ease-out;
+}
+
+.rating-status {
+    margin: 0.75rem 0 0;
+    font-family: "Dosis", sans-serif;
+}
+
+.takeaway-wrap {
+    position: relative;
+}
+
+.takeaway-icon {
+    position: absolute;
+    top: -8.5rem;
+    left: 2rem;
+    z-index: -1;
+    width: 6rem;
+    height: 4rem;
+    object-fit: contain;
+    transform: rotate(-12deg) scale(5);
+    pointer-events: none;
+
+}
+
+.takeaway-card {
+    display: grid;
+    align-content: center;
+    gap: 0.75rem;
+    min-height: 10rem;
+    padding: 1.25rem;
+    border: 1px solid black;
+    border-radius: 0.5rem;
+    
+    background: #fff1c9;
+}
+
+.takeaway-card h2 {
+    margin: 0;
+    font-family: "Dosis", sans-serif;
+}
+
+.takeaway-card p {
+    margin: 0;
+    font-family: "Dosis", sans-serif;
+    font-size: 1.1rem;
+}
+
+.learn-more-copy p {
+    margin: 0;
+    font-size: 1.125rem;
+    white-space: pre-line;
+}
+
+.learn-more-sources {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.learn-more-sources[hidden] {
+    display: none;
+}
+
+.source-card {
+    padding: 0.75rem;
+    border: 1px solid black;
+    border-radius: 0.5rem;
+    text-align: left;
+}
+
+
+
+.source-card:nth-child(odd) {
+    background: #e6f3e9;
+}
+
+.source-card:nth-child(even) {
+    background: #fff1c9;
+}
+
+.source-card h3 {
+    margin: 0 0 0.5rem;
+    font-family: "Dosis", sans-serif;
+}
+
+.source-link {
+    display: inline-block;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid black;
+    border-radius: 0.4rem;
+    border-color: #242424;
+    color: #242424;
+    background: #fff;
+    font-family: "Dosis", sans-serif;
+    text-decoration: none;
+}
+
+.source-card:nth-child(odd) .source-link:hover {
+    transform: translateY(2px);
+    background: #fff1c9;
+}
+
+.source-card:nth-child(even) .source-link:hover {
+    transform: translateY(2px);
+    background: #e6f3e9;
+}
+
+.learn-more-page .learn-more-quote {
+    border-color: #242424;
+    background: #fff;
+    color: #242424;
+}
+
+@media (max-width: 1424px) {
+  .button-group {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 1300px) {
+  .grid-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .main-page-image,
+  .main-page-neuron {
+    display: none;
+  }
+
+  .grid-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .button-group {
+    gap: 1rem;
+  }
+
+  .grid-item {
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .learn-more-layout {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding-inline: 1rem;
+  }
+}

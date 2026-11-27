@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>NeuroMyth</title>
+    <link rel="stylesheet" href="main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dosis:wght@200..800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header>
+        <img class="main-page-image" src="images/mainpageimage.png" alt="" width="180">
+        <img class="main-page-neuron" src="images/neuronmain.png" alt="" width="180">
+        <h1><span>NeuroMyth</span></h1>
+        <div class="line"></div>
+        <div class="subtitle">
+            <p>There are many myths, interesting facts, and riveting experiments out there. They reveal discoveries in neuroscience. I created this website to explain some of them in an easy and simplified manner. Have fun!</p>
+        </div>
+    </header>
+
+
+    <main>
+        <p class="quick-info-header">Flip card for quick information before you vote</p>
+        <div class="grid-container" id="card-grid"></div>
+    </main>
+    <footer class="privacy-note">
+        <p>Your vote or rating, its topic, and the time it was submitted are stored in Supabase to show totals. We do not ask for your name or email.</p>
+    </footer>
+    <script src="supabase-config.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
