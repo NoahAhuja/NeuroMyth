@@ -35,7 +35,7 @@ So why does our brain's glow even matter? First, scientists are investigating wh
   {
     id: "we-only-use-10-of-our-brain",
     title: "We Only Use 10% of Our Brain",
-    image: "images/10%.png",
+    image: "images/ten-percent.png",
     imageAlt: "Illustration for We Only Use 10% of Our Brain",
     takeaway: "The 10% claim is false. Brain activity is distributed across many regions.",
     quote: "",
