@@ -3,6 +3,7 @@ const cards = [
   {
     id: "our-brain-glows",
     title: "Our Brain Glows",
+    metaDescription: "Do human brains emit light? Learn about ultra-weak photon emissions, what EEG studies show, and why scientists are still studying the brain's faint glow today.",
     image: "images/glow.png",
     imageAlt: "Illustration for Our Brain Glows",
     takeaway: "Our brain emits extremely faint light that is invisible to the naked eye.",
@@ -35,6 +36,7 @@ So why does our brain's glow even matter? First, scientists are investigating wh
   {
     id: "we-only-use-10-of-our-brain",
     title: "We Only Use 10% of Our Brain",
+    metaDescription: "Do we really use only 10% of our brains? Explore what brain imaging and energy use reveal, and why the popular claim does not match neuroscience evidence.",
     image: "images/ten-percent.png",
     imageAlt: "Illustration for We Only Use 10% of Our Brain",
     takeaway: "The 10% claim is false. Brain activity is distributed across many regions.",
@@ -67,6 +69,7 @@ Something to consider is that scientists are still trying to figure out things a
   {
     id: "mozart-effect",
     title: "Mozart Effect",
+    metaDescription: "Can listening to Mozart make you smarter? Learn what the original study found, how long the effect lasted, and what research says about music and performance.",
     image: "images/mozart.png",
     imageAlt: "Illustration for Mozart Effect",
     takeaway: "Any boost linked to Mozart appears temporary and specific to certain tasks.",
@@ -99,6 +102,7 @@ Maybe this is why Mozart was such a musical genius... He listened to his own mus
   {
     id: "the-grandmother-cell",
     title: "The Grandmother Cell",
+    metaDescription: "Is there one brain cell for recognizing your grandmother? Learn about concept cells, the Jennifer Aniston example, and how networks help us recognize people.",
     image: "images/grandma.png",
     imageAlt: "Illustration for The Grandmother Cell",
     takeaway: "Specific neurons can respond to concepts, but recognition involves networks.",
@@ -129,6 +133,7 @@ Two concepts emerge: localist representation and hierarchical processing. Locali
   {
     id: "phrenology",
     title: "Phrenology",
+    metaDescription: "Could bumps on your skull reveal your personality? Learn what phrenology claimed, how it was used, and why neuroscience rejects it as a pseudoscience.",
     image: "images/phrenology.png",
     imageAlt: "Illustration for Phrenology",
     takeaway: "Phrenology is a discredited pseudoscience, not a way to determine personality.",
@@ -401,6 +406,7 @@ if (learnMoreContent) {
   const card = cards.find((item) => item.id === cardId);
   const title = document.querySelector("#learn-more-title");
   const description = document.querySelector("#learn-more-description");
+  const metaDescription = document.querySelector('meta[name="description"]');
   const takeaway = document.querySelector("#learn-more-takeaway");
   const quote = document.querySelector("#learn-more-quote");
   const sourceList = document.querySelector("#learn-more-sources");
@@ -411,6 +417,7 @@ if (learnMoreContent) {
   if (card) {
     ratingSection.hidden = false;
     document.title = `${card.title} | NeuroMyth`;
+    metaDescription.content = card.metaDescription;
     title.textContent = card.title;
     description.textContent = card.description;
     takeaway.textContent = card.takeaway;
@@ -458,6 +465,7 @@ if (learnMoreContent) {
     });
   } else {
     document.title = "Topic not found | NeuroMyth";
+    metaDescription.content = "This NeuroMyth topic could not be found. Return to the homepage to explore sourced explanations of common brain myths and what neuroscience says about them.";
     title.textContent = "Topic not found";
     description.textContent = "This topic could not be found.";
     takeaway.parentElement.hidden = true;
