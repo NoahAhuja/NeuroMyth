@@ -3,19 +3,9 @@
   <url>
     <loc>https://neuromyth.netlify.app/</loc>
   </url>
-  <url>
-    <loc>https://neuromyth.netlify.app/learn-more.html?card=our-brain-glows</loc>
-  </url>
-  <url>
-    <loc>https://neuromyth.netlify.app/learn-more.html?card=we-only-use-10-of-our-brain</loc>
-  </url>
-  <url>
-    <loc>https://neuromyth.netlify.app/learn-more.html?card=mozart-effect</loc>
-  </url>
-  <url>
-    <loc>https://neuromyth.netlify.app/learn-more.html?card=the-grandmother-cell</loc>
-  </url>
-  <url>
-    <loc>https://neuromyth.netlify.app/learn-more.html?card=phrenology</loc>
-  </url>
+  <url><loc>https://neuromyth.netlify.app/our-brain-glows/</loc></url>
+  <url><loc>https://neuromyth.netlify.app/we-only-use-10-of-our-brain/</loc></url>
+  <url><loc>https://neuromyth.netlify.app/mozart-effect/</loc></url>
+  <url><loc>https://neuromyth.netlify.app/the-grandmother-cell/</loc></url>
+  <url><loc>https://neuromyth.netlify.app/phrenology/</loc></url>
 </urlset>

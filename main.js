@@ -355,7 +355,9 @@ function createCard(card) {
 
   const learnMore = document.createElement("a");
   learnMore.className = "learn-more";
-  learnMore.href = `learn-more.html?card=${encodeURIComponent(card.id)}`;
+  learnMore.href = window.location.protocol === "file:"
+    ? `${card.id}/index.html`
+    : `/${card.id}/`;
   learnMore.textContent = "Learn More";
   content.append(learnMore);
 
@@ -398,15 +400,22 @@ if (cardGrid) {
   for (const card of cards) {
     cardGrid.append(createCard(card));
   }
+  if (window.location.protocol === "file:") {
+    document.querySelectorAll(".topic-navigation a").forEach((link) => {
+      link.href = `${link.getAttribute("href").replace(/^\/|\/$/g, "")}/index.html`;
+    });
+  }
   refreshVoteCounts();
 }
 
 if (learnMoreContent) {
-  const cardId = new URLSearchParams(window.location.search).get("card");
+  const cardId = document.body.dataset.topicId ||
+    new URLSearchParams(window.location.search).get("card");
   const card = cards.find((item) => item.id === cardId);
   const title = document.querySelector("#learn-more-title");
   const description = document.querySelector("#learn-more-description");
   const metaDescription = document.querySelector('meta[name="description"]');
+  const canonical = document.querySelector('link[rel="canonical"]');
   const takeaway = document.querySelector("#learn-more-takeaway");
   const quote = document.querySelector("#learn-more-quote");
   const sourceList = document.querySelector("#learn-more-sources");
@@ -418,6 +427,9 @@ if (learnMoreContent) {
     ratingSection.hidden = false;
     document.title = `${card.title} | NeuroMyth`;
     metaDescription.content = card.metaDescription;
+    if (canonical) {
+      canonical.href = `https://neuromyth.netlify.app/${card.id}/`;
+    }
     title.textContent = card.title;
     description.textContent = card.description;
     takeaway.textContent = card.takeaway;
@@ -466,6 +478,9 @@ if (learnMoreContent) {
   } else {
     document.title = "Topic not found | NeuroMyth";
     metaDescription.content = "This NeuroMyth topic could not be found. Return to the homepage to explore sourced explanations of common brain myths and what neuroscience says about them.";
+    if (canonical) {
+      canonical.href = "https://neuromyth.netlify.app/learn-more.html";
+    }
     title.textContent = "Topic not found";
     description.textContent = "This topic could not be found.";
     takeaway.parentElement.hidden = true;

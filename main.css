@@ -75,6 +75,18 @@ p{
     margin: 0;
 }
 
+.topic-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1rem;
+}
+
+.topic-navigation a {
+    color: inherit;
+}
+
 .grid-item {
     position: relative;
     height: 350px;
