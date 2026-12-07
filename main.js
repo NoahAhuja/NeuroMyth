@@ -396,10 +396,40 @@ function createCard(card) {
   return article;
 }
 
+function createComingSoonCard() {
+  const article = document.createElement("article");
+  article.className = "grid-item coming-soon-card";
+
+  const content = document.createElement("div");
+  content.className = "card-face card-front coming-soon-content";
+
+  const title = document.createElement("h2");
+  title.className = "title";
+  title.textContent = "More Coming Soon!";
+
+  const prompt = document.createElement("p");
+  prompt.textContent = "Want to help?";
+
+  const formLink = document.createElement("a");
+  formLink.className = "learn-more";
+  formLink.href = "https://docs.google.com/forms/d/e/1FAIpQLSdpN-FVBvMjL9C0GSqTV8DKl9_6cKB4VapaGjfQNlbR_vwdaw/viewform?usp=header";
+  formLink.target = "_blank";
+  formLink.rel = "noopener noreferrer";
+  formLink.textContent = "Fill this form to submit your idea!";
+
+  const details = document.createElement("p");
+  details.textContent = "Details are in the form.";
+
+  content.append(title, prompt, formLink, details);
+  article.append(content);
+  return article;
+}
+
 if (cardGrid) {
   for (const card of cards) {
     cardGrid.append(createCard(card));
   }
+  cardGrid.append(createComingSoonCard());
   if (window.location.protocol === "file:") {
     document.querySelectorAll(".topic-navigation a").forEach((link) => {
       link.href = `${link.getAttribute("href").replace(/^\/|\/$/g, "")}/index.html`;

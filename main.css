@@ -132,6 +132,23 @@ p{
     padding: 1rem;
 }
 
+.coming-soon-content {
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.coming-soon-content p {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.coming-soon-content .learn-more {
+    box-sizing: border-box;
+    max-width: 100%;
+    margin: 0;
+}
+
 .card-back {
     display: flex;
     flex-direction: column;
