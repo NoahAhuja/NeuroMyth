@@ -87,6 +87,72 @@ p{
     color: inherit;
 }
 
+.faq-section {
+    box-sizing: border-box;
+    width: min(100% - 2rem, 56rem);
+    margin: 2rem auto;
+    text-align: left;
+}
+
+.faq-section h2 {
+    margin: 0 0 1rem;
+    text-align: center;
+    font-family: "Dosis", sans-serif;
+}
+
+.faq-list {
+    overflow: hidden;
+    border: 1px solid black;
+    border-radius: 0.5rem;
+    background: rgb(247, 247, 239);
+}
+
+.faq-item + .faq-item {
+    border-top: 1px solid black;
+}
+
+.faq-item summary {
+    position: relative;
+    padding: 1rem 3rem 1rem 1.25rem;
+    font-family: "Dosis", sans-serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    position: absolute;
+    top: 50%;
+    right: 1.25rem;
+    content: "+";
+    font-family: sans-serif;
+    font-size: 1.25rem;
+    transform: translateY(-50%);
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -4px;
+    
+}
+
+.faq-item p {
+    margin: 0;
+    padding: 0 1.25rem 1rem;
+    text-align: left;
+    line-height: 1.5;
+    
+}
+
 .grid-item {
     position: relative;
     height: 350px;
